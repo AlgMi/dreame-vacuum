@@ -783,7 +783,7 @@ class DreameVacuumDreameHomeCloudProtocol:
                     sock = None
                 fresh = sock is None
                 if fresh:
-                    sock = self.DreameTLSSocket(host, port, host, timeout, s).connect()
+                    sock = self.DreameTLSSocket(host, port, host, timeout, s, private_ca=True).connect()
                     sock.keep_alive = 8
                     sock.last_used = time.monotonic()
                     self._conns[key] = sock
