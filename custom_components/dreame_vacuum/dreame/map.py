@@ -1262,6 +1262,8 @@ class DreameMapVacuumMapManager:
                         )
                         file = self._protocol.cloud.get_device_file(obstacle.file_name, "obstacle")
                         if file:
+                            if file[:3] == b"\xff\xd8\xff":
+                                return file, obstacle
                             key = self.get_aes_key()
                             if not key:
                                 _LOGGER.warning("Failed to get obstacle aes key! (%s)", obstacle.file_name)
